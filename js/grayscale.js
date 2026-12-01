@@ -28,3 +28,19 @@ $(function() {
 $('.navbar-collapse ul li a').click(function() {
     $('.navbar-toggle:visible').click();
 });
+
+// Highlight the last nav link at the bottom of the page. The last section is
+// too short to scroll to the top, and Bootstrap's own bottom-of-page check
+// misses by a fraction of a pixel. Bound on load so it runs after scrollspy's
+// own scroll handler.
+$(window).on('load', function() {
+    $(window).on('scroll', function() {
+        var spy = $('body').data('bs.scrollspy');
+        if (!spy || !spy.targets.length) return;
+        var atBottom = $(window).scrollTop() + $(window).height() >= $(document).height() - 2;
+        var last = spy.targets[spy.targets.length - 1];
+        if (atBottom && spy.activeTarget !== last) {
+            spy.activate(last);
+        }
+    });
+});
